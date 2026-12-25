@@ -12,16 +12,17 @@ jobs:
 
     steps:
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
     - name: Install Deps
       if: runner.os == 'Linux'
       run: |
         sudo dpkg --add-architecture i386
+        sudo apt-get update
         sudo apt-get install lib32stdc++-14-dev lib32z1-dev libc6-dev-i386
         sudo apt-get install g++-multilib
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: Unit Tests
       run: |
         python -m unittest discover ambuild2 "*_test.py"
